@@ -1,0 +1,14 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+
+# Big source files (keep only exported PNG/JPG/SVG in images/)
+*.psd
+*.ai
+*.procreate
+*.fig

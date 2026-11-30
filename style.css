@@ -1,0 +1,395 @@
+/* Palette
+   cream #F6EFDD | paper #FCF9F0 | sage #D9E0C7 | moss #5F6B45
+   rose #D9A08B | ink #4A3B29 | sky #CCD9DB | dry #EDDBA8 | grey #D6D6D1 */
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #F6EFDD;
+    color: #4A3B29;
+}
+
+/* ===== Nav ===== */
+nav {
+    background-color: #FCF9F0;
+    width: 100%;
+    min-height: 40px;
+    padding: 18px 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 40px;
+}
+
+nav a {
+    color: #4A3B29;
+    text-decoration: none;
+}
+
+nav a:last-child {
+    margin-right: 5%;
+}
+
+#logo {
+    margin-left: 5%;
+    margin-right: auto;
+    font-size: 28px;
+    font-weight: 600;
+    color: #5F6B45;
+}
+
+.active {
+    border-bottom: 2px solid #D9A08B;
+}
+
+/* ===== Page ===== */
+#wrapper {
+    width: 80%;
+    margin: 40px auto;
+}
+
+h1 {
+    font-size: 48px;
+    color: #5F6B45;
+    margin: 0;
+}
+
+h2 {
+    font-size: 20px;
+    font-weight: 400;
+    margin-top: 0;
+    margin-bottom: 40px;
+}
+
+main {
+    position: relative;
+}
+
+footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 60px;
+    color: #5F6B45;
+}
+
+.row {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: center;
+}
+
+.center {
+    text-align: center;
+}
+
+/* ===== Buttons ===== */
+.btn {
+    display: inline-block;
+    background-color: #D9A08B;
+    color: #FCF9F0;
+    padding: 12px 32px;
+    border: none;
+    border-radius: 26px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* ===== Image placeholders (swap for <img> later) ===== */
+.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    max-width: 100%;
+    background-color: #D9E0C7;
+    border: 2px dashed #5F6B45;
+    border-radius: 12px;
+    color: #5F6B45;
+}
+
+.round { border-radius: 50%; }
+.grey { background-color: #D6D6D1; }
+
+.small { width: 200px; height: 160px; }
+.plant { width: 200px; height: 320px; }
+.tall { width: 180px; height: 300px; }
+.big { width: 400px; height: 380px; }
+.sun { width: 160px; height: 160px; }
+.photo { width: 320px; height: 320px; }
+.side { width: 420px; height: 500px; }
+
+/* ===== Flower image ===== */
+.flower {
+    display: block;
+    max-width: 100%;
+    height: 320px;
+    transition: transform 0.6s, filter 1s;
+}
+
+/* Home + Manifesto: flower wiggles on hover */
+.flower-big:hover {
+    transform: rotate(-4deg);
+}
+
+.flower-big { height: 420px; }
+.flower-tall { height: 260px; }
+
+.flower-card {
+    height: 160px;
+    margin: 0 auto 12px;
+}
+
+.greyed {
+    filter: grayscale(100%);
+}
+
+/* ===== 01 Home ===== */
+.hero {
+    font-size: 72px;
+    margin-top: 30px;
+}
+
+.optional {
+    color: #5F6B45;
+}
+
+/* ===== 02 Manifesto (optional page) ===== */
+.manifesto p {
+    font-size: 24px;
+    margin: 16px 0 0;
+}
+
+/* ===== 03 My Plant ===== */
+.bar {
+    width: 300px;
+    height: 24px;
+    background-color: #FCF9F0;
+    border: 2px solid #5F6B45;
+    border-radius: 12px;
+}
+
+.bar-fill {
+    width: 0%;
+    height: 100%;
+    background-color: #5F6B45;
+    border-radius: 12px;
+    transition: width 0.5s;
+}
+
+#can {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    color: #5F6B45;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+#can img {
+    display: block;
+    width: 220px;
+    margin-bottom: 8px;
+}
+
+#can:hover {
+    transform: scale(1.05);
+}
+
+/* can tilts spout-down while pouring (JS adds this class) */
+#can.pour {
+    transform: rotate(25deg);
+}
+
+/* plant starts small and grows from the bottom */
+.growing {
+    transform: scale(0.6);
+    transform-origin: bottom center;
+}
+
+/* Next button stays hidden until the plant blooms */
+.hidden {
+    visibility: hidden;
+    opacity: 0;
+}
+
+footer .btn {
+    transition: opacity 0.6s;
+}
+
+/* ===== 04 Storm ===== */
+.stage {
+    position: relative;
+    height: 520px;
+    overflow: hidden;
+    background-color: #CCD9DB;
+    border-radius: 16px;
+}
+
+.drop {
+    position: absolute;
+    top: -50px;
+    z-index: 2;
+    background-color: #FCF9F0;
+    border: 2px solid #5F6B45;
+    border-radius: 20px;
+    padding: 6px 16px;
+    animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+    from { transform: translateY(0); }
+    to { transform: translateY(600px); }
+}
+
+.stage .flower {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    margin-left: -111px; /* half of the flower's width */
+    z-index: 1;
+}
+
+.umbrella {
+    position: absolute;
+    bottom: 180px;
+    left: 50%;
+    width: 300px;
+    margin-left: -150px; /* half of the width */
+    z-index: 3;
+    transform: translateY(-700px);
+    transition: transform 0.6s;
+}
+
+/* umbrella open (JS adds .covered to the stage) */
+.covered .umbrella {
+    transform: translateY(0);
+}
+
+/* plant goes in front of the rain and the umbrella handle */
+.covered .flower {
+    z-index: 4;
+}
+
+/* rain above the plant gets blocked by the umbrella */
+.covered .hit {
+    visibility: hidden;
+}
+
+/* ===== 05 Drought ===== */
+.drought {
+    background-color: #EDDBA8;
+    transition: background-color 1s;
+}
+
+.drought.watered {
+    background-color: #D9E0C7;
+}
+
+/* dry plant: tilted and faded (JS removes this class) */
+.dry {
+    transform: rotate(-10deg);
+    filter: saturate(30%) sepia(40%);
+}
+
+.stats {
+    background-color: #FCF9F0;
+    border: 2px solid #5F6B45;
+    border-radius: 12px;
+    padding: 20px 30px;
+    font-size: 40px;
+    font-weight: 600;
+}
+
+.stats p {
+    margin: 0;
+}
+
+/* ===== 07 Fog ===== */
+.fog {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.72);
+}
+
+/* ===== 08 Garden ===== */
+.gardengrid {
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    gap: 30px;
+}
+
+figure {
+    margin: 0;
+    padding: 15px;
+    background-color: #FCF9F0;
+    border: 2px solid #D9A08B;
+    border-radius: 16px;
+}
+
+figure .placeholder {
+    height: 160px;
+    margin-bottom: 12px;
+}
+
+/* ===== 09 About ===== */
+.me {
+    display: block;
+    height: 380px;
+    max-width: 100%;
+}
+
+.links .btn {
+    margin: 20px 16px 0 0;
+}
+
+/* ===== 10 Roots ===== */
+.roots {
+    font-size: 22px;
+    line-height: 2.2;
+    margin-bottom: 40px;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 767px) {
+    nav {
+        flex-wrap: wrap;
+        justify-content: space-around;
+        gap: 10px;
+    }
+
+    #logo {
+        width: 100%;
+        text-align: center;
+        margin: 0;
+    }
+
+    nav a:last-child {
+        margin-right: 0;
+    }
+
+    #wrapper {
+        width: 90%;
+        margin: 5% auto;
+    }
+
+    .row {
+        flex-direction: column;
+    }
+
+    .gardengrid {
+        grid-template-columns: auto auto;
+        gap: 16px;
+    }
+
+    h1 { font-size: 36px; }
+    .hero { font-size: 48px; }
+}

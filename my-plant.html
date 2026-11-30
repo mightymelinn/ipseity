@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ipseity | My Plant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" id="logo">Ipseity</a>
+        <a href="index.html">Home</a>
+        <a href="manifesto.html">Manifesto</a>
+        <a href="my-plant.html" class="active">My Plant</a>
+        <a href="garden.html">Garden</a>
+        <a href="about.html">About</a>
+    </nav>
+
+    <div id="wrapper">
+        <header>
+            <h1>My Plant</h1>
+            <h2 id="message">Water it. Not for anyone. For you.</h2>
+        </header>
+
+        <main class="row">
+            <button id="can">
+                <img src="assets/watering-can.png" alt="watering can">
+                click to water
+            </button>
+            <img src="assets/flower.png" alt="my plant" class="flower growing" id="plant">
+            <div>
+                <p>growth</p>
+                <div class="bar">
+                    <div class="bar-fill" id="fill"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <a href="storm.html" class="btn hidden" id="next">Next: Storm →</a>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
