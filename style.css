@@ -1,17 +1,22 @@
-/* Palette
-   cream #F6EFDD | paper #FCF9F0 | sage #D9E0C7 | moss #5F6B45
-   rose #D9A08B | ink #4A3B29 | sky #CCD9DB | dry #EDDBA8 | grey #D6D6D1 */
-
+/* base */
 body {
     margin: 0;
     font-family: 'Poppins', sans-serif;
-    background-color: #F6EFDD;
-    color: #4A3B29;
+    background-color: #ECDDBE;
+    color: #535231;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.33 0 0 0 0 0.3 0 0 0 0 0.2 0.35 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.01 0.25' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 0.95 0.18 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
 }
 
-/* ===== Nav ===== */
+/* paper */
+nav,
+figure,
+.stats {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.33 0 0 0 0 0.3 0 0 0 0 0.2 0.35 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* nav */
 nav {
-    background-color: #FCF9F0;
+    background-color: #F6EEDB;
     width: 100%;
     min-height: 40px;
     padding: 18px 0;
@@ -22,8 +27,13 @@ nav {
 }
 
 nav a {
-    color: #4A3B29;
+    color: #535231;
     text-decoration: none;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #C47268;
 }
 
 nav a:last-child {
@@ -39,10 +49,10 @@ nav a:last-child {
 }
 
 .active {
-    border-bottom: 2px solid #D9A08B;
+    border-bottom: 2px solid #C47268;
 }
 
-/* ===== Page ===== */
+/* layout */
 #wrapper {
     width: 80%;
     margin: 40px auto;
@@ -84,11 +94,11 @@ footer {
     text-align: center;
 }
 
-/* ===== Buttons ===== */
+/* buttons */
 .btn {
     display: inline-block;
-    background-color: #D9A08B;
-    color: #FCF9F0;
+    background-color: #C47268;
+    color: #F6EEDB;
     padding: 12px 32px;
     border: none;
     border-radius: 26px;
@@ -96,33 +106,15 @@ footer {
     font-size: 18px;
     text-decoration: none;
     cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s, opacity 0.6s;
 }
 
-/* ===== Image placeholders (swap for <img> later) ===== */
-.placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    max-width: 100%;
-    background-color: #D9E0C7;
-    border: 2px dashed #5F6B45;
-    border-radius: 12px;
-    color: #5F6B45;
+.btn:hover {
+    transform: translateY(-3px);
+    background-color: #A95C53;
 }
 
-.round { border-radius: 50%; }
-.grey { background-color: #D6D6D1; }
-
-.small { width: 200px; height: 160px; }
-.plant { width: 200px; height: 320px; }
-.tall { width: 180px; height: 300px; }
-.big { width: 400px; height: 380px; }
-.sun { width: 160px; height: 160px; }
-.photo { width: 320px; height: 320px; }
-.side { width: 420px; height: 500px; }
-
-/* ===== Flower image ===== */
+/* plants */
 .flower {
     display: block;
     max-width: 100%;
@@ -130,16 +122,20 @@ footer {
     transition: transform 0.6s, filter 1s;
 }
 
-/* Home + Manifesto: flower wiggles on hover */
+.flower-big {
+    height: 420px;
+}
+
 .flower-big:hover {
     transform: rotate(-4deg);
 }
 
-.flower-big { height: 420px; }
-.flower-tall { height: 260px; }
+.flower-tall {
+    height: 260px;
+}
 
 .flower-card {
-    height: 160px;
+    height: 180px;
     margin: 0 auto 12px;
 }
 
@@ -147,7 +143,7 @@ footer {
     filter: grayscale(100%);
 }
 
-/* ===== 01 Home ===== */
+/* home */
 .hero {
     font-size: 72px;
     margin-top: 30px;
@@ -157,17 +153,54 @@ footer {
     color: #5F6B45;
 }
 
-/* ===== 02 Manifesto (optional page) ===== */
+/* manifesto */
 .manifesto p {
     font-size: 24px;
     margin: 16px 0 0;
+    opacity: 0;
+    animation: fadeUp 1s forwards;
 }
 
-/* ===== 03 My Plant ===== */
+.manifesto p:nth-of-type(1) {
+    animation-delay: 0.3s;
+}
+
+.manifesto p:nth-of-type(2) {
+    animation-delay: 1.1s;
+}
+
+.manifesto p:nth-of-type(3) {
+    animation-delay: 1.9s;
+}
+
+.manifesto p:nth-of-type(4) {
+    animation-delay: 2.7s;
+}
+
+.manifesto p:nth-of-type(5) {
+    animation-delay: 3.5s;
+}
+
+.manifesto p:nth-of-type(6) {
+    animation-delay: 4.3s;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* plant */
 .bar {
     width: 300px;
     height: 24px;
-    background-color: #FCF9F0;
+    background-color: #F6EEDB;
     border: 2px solid #5F6B45;
     border-radius: 12px;
 }
@@ -201,33 +234,25 @@ footer {
     transform: scale(1.05);
 }
 
-/* can tilts spout-down while pouring (JS adds this class) */
 #can.pour {
     transform: rotate(25deg);
 }
 
-/* plant starts small and grows from the bottom */
 .growing {
-    transform: scale(0.6);
     transform-origin: bottom center;
 }
 
-/* Next button stays hidden until the plant blooms */
 .hidden {
     visibility: hidden;
     opacity: 0;
 }
 
-footer .btn {
-    transition: opacity 0.6s;
-}
-
-/* ===== 04 Storm ===== */
+/* storm */
 .stage {
     position: relative;
     height: 520px;
     overflow: hidden;
-    background-color: #CCD9DB;
+    background-color: #A9BCC9;
     border-radius: 16px;
 }
 
@@ -235,7 +260,7 @@ footer .btn {
     position: absolute;
     top: -50px;
     z-index: 2;
-    background-color: #FCF9F0;
+    background-color: #F6EEDB;
     border: 2px solid #5F6B45;
     border-radius: 20px;
     padding: 6px 16px;
@@ -243,15 +268,19 @@ footer .btn {
 }
 
 @keyframes fall {
-    from { transform: translateY(0); }
-    to { transform: translateY(600px); }
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(600px);
+    }
 }
 
 .stage .flower {
     position: absolute;
     bottom: 0;
     left: 50%;
-    margin-left: -111px; /* half of the flower's width */
+    margin-left: -118px;
     z-index: 1;
 }
 
@@ -260,45 +289,41 @@ footer .btn {
     bottom: 180px;
     left: 50%;
     width: 300px;
-    margin-left: -150px; /* half of the width */
+    margin-left: -150px;
     z-index: 3;
     transform: translateY(-700px);
     transition: transform 0.6s;
 }
 
-/* umbrella open (JS adds .covered to the stage) */
 .covered .umbrella {
     transform: translateY(0);
 }
 
-/* plant goes in front of the rain and the umbrella handle */
 .covered .flower {
     z-index: 4;
 }
 
-/* rain above the plant gets blocked by the umbrella */
 .covered .hit {
     visibility: hidden;
 }
 
-/* ===== 05 Drought ===== */
+/* drought */
 .drought {
-    background-color: #EDDBA8;
+    background-color: #D9B47E;
     transition: background-color 1s;
 }
 
 .drought.watered {
-    background-color: #D9E0C7;
+    background-color: #C2BD95;
 }
 
-/* dry plant: tilted and faded (JS removes this class) */
 .dry {
     transform: rotate(-10deg);
     filter: saturate(30%) sepia(40%);
 }
 
 .stats {
-    background-color: #FCF9F0;
+    background-color: #F6EEDB;
     border: 2px solid #5F6B45;
     border-radius: 12px;
     padding: 20px 30px;
@@ -310,17 +335,43 @@ footer .btn {
     margin: 0;
 }
 
-/* ===== 07 Fog ===== */
+.sun {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background-color: #F5B565;
+    box-shadow: 0 0 40px 20px rgba(245, 181, 101, 0.6);
+    transition: opacity 1s, box-shadow 1s;
+}
+
+.watered .sun {
+    opacity: 0.5;
+    box-shadow: 0 0 10px 5px rgba(245, 181, 101, 0.3);
+}
+
+/* blend */
+.tilted {
+    transform: rotate(-12deg);
+}
+
+/* fog */
 .fog {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(255, 255, 255, 0.72);
+    background-color: rgba(246, 238, 219, 0.9);
+    border-radius: 16px;
+    transition: opacity 1.2s;
 }
 
-/* ===== 08 Garden ===== */
+#fogArea:hover .fog,
+#fogArea.clear .fog {
+    opacity: 0;
+}
+
+/* garden */
 .gardengrid {
     display: grid;
     grid-template-columns: auto auto auto auto;
@@ -330,35 +381,77 @@ footer .btn {
 figure {
     margin: 0;
     padding: 15px;
-    background-color: #FCF9F0;
-    border: 2px solid #D9A08B;
+    background-color: #F6EEDB;
+    border: 2px solid #C47268;
     border-radius: 16px;
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
-figure .placeholder {
-    height: 160px;
-    margin-bottom: 12px;
+figure:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(83, 82, 49, 0.15);
 }
 
-/* ===== 09 About ===== */
+/* about */
 .me {
     display: block;
     height: 380px;
     max-width: 100%;
+    transition: transform 0.4s;
+}
+
+.me:hover {
+    transform: rotate(-5deg) scale(1.03);
 }
 
 .links .btn {
     margin: 20px 16px 0 0;
 }
 
-/* ===== 10 Roots ===== */
+/* roots */
 .roots {
     font-size: 22px;
     line-height: 2.2;
     margin-bottom: 40px;
 }
 
-/* ===== Mobile ===== */
+.roots li {
+    opacity: 0;
+    animation: growDown 0.8s forwards;
+}
+
+.roots li:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.roots li:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.roots li:nth-child(3) {
+    animation-delay: 0.8s;
+}
+
+.roots li:nth-child(4) {
+    animation-delay: 1.1s;
+}
+
+.roots li:nth-child(5) {
+    animation-delay: 1.4s;
+}
+
+@keyframes growDown {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* mobile */
 @media (max-width: 767px) {
     nav {
         flex-wrap: wrap;
@@ -390,6 +483,21 @@ figure .placeholder {
         gap: 16px;
     }
 
-    h1 { font-size: 36px; }
-    .hero { font-size: 48px; }
+    .lineup {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .flower-tall {
+        height: 150px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .hero {
+        font-size: 48px;
+    }
 }

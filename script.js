@@ -1,8 +1,4 @@
-// Each page only runs its own part.
-// "if (can)" means: only do this if the page has a watering can.
-
-
-// ===== 03 My Plant =====
+// plant
 const can = document.getElementById('can');
 
 if (can) {
@@ -15,12 +11,9 @@ if (can) {
     can.addEventListener('click', function () {
         if (water < 5) {
             water = water + 1;
-
-            // plant starts at 0.6 size and grows 0.1 each click
-            plant.style.transform = 'scale(' + (0.6 + water * 0.1) + ')';
+            plant.style.transform = 'scale(' + (1 + water * 0.08) + ')';
             fill.style.width = (water * 20) + '%';
 
-            // tilt the can, then put it back
             can.classList.add('pour');
             setTimeout(function () {
                 can.classList.remove('pour');
@@ -28,6 +21,8 @@ if (can) {
         }
 
         if (water === 5) {
+            plant.src = 'assets/flower.png';
+            plant.style.transform = 'scale(1)';
             message.textContent = 'It bloomed. Because you cared.';
             next.classList.remove('hidden');
         }
@@ -35,7 +30,7 @@ if (can) {
 }
 
 
-// ===== 04 Storm =====
+// storm
 const umbrellaBtn = document.getElementById('umbrellaBtn');
 
 if (umbrellaBtn) {
@@ -53,7 +48,7 @@ if (umbrellaBtn) {
 }
 
 
-// ===== 05 Drought =====
+// drought
 const waterBtn = document.getElementById('waterBtn');
 
 if (waterBtn) {
@@ -65,5 +60,30 @@ if (waterBtn) {
         page.classList.add('watered');
         plant.classList.remove('dry');
         message.textContent = "Nobody's watching. Doesn't matter.";
+    });
+}
+
+
+// blend
+const beYouBtn = document.getElementById('beYouBtn');
+
+if (beYouBtn) {
+    const myPlant = document.getElementById('myPlant');
+    const message = document.getElementById('message');
+
+    beYouBtn.addEventListener('click', function () {
+        myPlant.classList.remove('greyed');
+        myPlant.classList.remove('tilted');
+        message.textContent = 'Standing out made it bloom again.';
+    });
+}
+
+
+// fog
+const fogArea = document.getElementById('fogArea');
+
+if (fogArea) {
+    fogArea.addEventListener('click', function () {
+        fogArea.classList.add('clear');
     });
 }
